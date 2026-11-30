@@ -11,7 +11,8 @@ import { toast } from "sonner";
 
 // Pull the first fenced code block out of a markdown answer (for "Generate").
 function extractCode(markdown) {
-    const match = markdown.match(/```[a-zA-Z0-9+#]*\n([\s\S]*?)```/);
+    // Closing fence optional so a cut-off reply still yields its code.
+    const match = markdown.match(/```[a-zA-Z0-9+#]*\n([\s\S]*?)(?:```|$)/);
     return match ? match[1].replace(/\n$/, "") : null;
 }
 
